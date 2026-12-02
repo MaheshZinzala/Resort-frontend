@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/manrope";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-forest: var(--forest);
+    --color-sand: var(--sand);
+    --color-clay: var(--clay);
+    --color-night: var(--night);
+    --color-mist: var(--mist);
+    --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Aranya tokens — contrast-checked. Light "sand" theme; .night scopes dark sections. */
+:root {
+    --sand: #f6f1e8;
+    --forest: #2f4a3a;
+    --clay: #9c4526;
+    --night: #121826;
+    --mist: #ece4d6;
+    --background: #f6f1e8;
+    --foreground: #1e2a22;
+    --card: #fbf8f2;
+    --card-foreground: #1e2a22;
+    --popover: #fbf8f2;
+    --popover-foreground: #1e2a22;
+    --primary: #2f4a3a;
+    --primary-foreground: #ffffff;
+    --secondary: #ece4d6;
+    --secondary-foreground: #1e2a22;
+    --muted: #ece4d6;
+    --muted-foreground: #5b6459;
+    --accent: #e6dccb;
+    --accent-foreground: #1e2a22;
+    --destructive: #b3261e;
+    --border: #ddd3c2;
+    --input: #d3c8b5;
+    --ring: #2f4a3a;
+    --chart-1: #2f4a3a;
+    --chart-2: #9c4526;
+    --chart-3: #c9a46a;
+    --chart-4: #6b8f7a;
+    --chart-5: #121826;
+    --radius: 1rem;
+    --sidebar: #f6f1e8;
+    --sidebar-foreground: #1e2a22;
+    --sidebar-primary: #2f4a3a;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ece4d6;
+    --sidebar-accent-foreground: #1e2a22;
+    --sidebar-border: #ddd3c2;
+    --sidebar-ring: #2f4a3a;
+}
+
+/* Night sections (footer, stargazing, dark bands) */
+.night, .dark {
+    --background: #121826;
+    --foreground: #e8e2d6;
+    --card: #1a2233;
+    --card-foreground: #e8e2d6;
+    --popover: #1a2233;
+    --popover-foreground: #e8e2d6;
+    --primary: #e8e2d6;
+    --primary-foreground: #121826;
+    --secondary: #1f2839;
+    --secondary-foreground: #e8e2d6;
+    --muted: #1f2839;
+    --muted-foreground: #a9b0a6;
+    --accent: #253047;
+    --accent-foreground: #e8e2d6;
+    --clay: #d98a63;
+    --border: #2b3549;
+    --input: #34405a;
+    --ring: #d98a63;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+@layer base {
+  html { scroll-behavior: auto; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--forest); color: #fff; }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* SplitText line masks: leave room for descenders (g, y, p) */
+.split-line {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
